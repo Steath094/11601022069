@@ -1,5 +1,5 @@
 import express from 'express'
-import { Log } from '../Logging%20MiddleWare/index.js';
+import { Log } from '../LoggingMiddleWare/index.js';
 import validUrl from 'valid-url'
 import { nanoid } from 'nanoid';
 import cors from "cors"
@@ -96,12 +96,14 @@ app.get('/shorturls/:shortcode', (req, res) => {
 
 app.get('/shorturls', (req, res) => {
   const allUrls = Object.entries(urlDatabase).map(([shortcode, data]) => ({
-    shortcode,
+    shortcode,  
     shortLink: `http://localhost:${PORT}/${shortcode}`,
     originalUrl: data.originalUrl,
     totalClicks: data.clicks.length,
     expiryDate: data.expiryDate,
   }));
+  console.log(allUrls);
+  
   res.status(200).json(allUrls);
 });
 app.listen(PORT,()=>{
